@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #10162F;
+  --secondary: #FFFFFF;
+  --accent: #1B9C85;
+  --premium: #D4AF37;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'Inter', 'Open Sans', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .transition-bossiz {
+    transition: all 0.3s ease;
+  }
+  
+  .shadow-bossiz {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-bossiz-lg {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .rounded-bossiz {
+    border-radius: 16px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white px-6 py-3 rounded-bossiz font-semibold transition-bossiz hover:bg-accent-dark shadow-bossiz;
+  }
+  
+  .btn-secondary {
+    @apply bg-primary text-white px-6 py-3 rounded-bossiz font-semibold transition-bossiz hover:bg-primary-dark shadow-bossiz;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-accent text-accent px-6 py-3 rounded-bossiz font-semibold transition-bossiz hover:bg-accent hover:text-white;
+  }
+  
+  .card {
+    @apply bg-white rounded-bossiz shadow-bossiz p-6 transition-bossiz hover:shadow-bossiz-lg;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-bossiz;
+  }
+  
+  .container-bossiz {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
